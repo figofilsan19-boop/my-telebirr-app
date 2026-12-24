@@ -1,0 +1,33 @@
+
+name: Build Flutter APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract project
+        run: unzip -o Telebirr-clone-by-biruk-main.zip
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.16.9'
+          channel: stable
+
+      - name: Install dependencies
+        working-directory: Telebirr-clone-by-biruk-main
+        run: flutter pub get
+
+      - name: Build APK
+        working-directory: Telebirr-clone-by-biruk-main
+        run: flutter build apk --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: telebirr-apk
+          path: Telebirr-clone-by-biruk-main/build/app/outputs/flutter-apk/app-release.apk
